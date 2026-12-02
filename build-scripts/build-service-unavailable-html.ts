@@ -13,8 +13,11 @@ const PROD_LOGOUT_URL = "https://oidc.account.gov.uk/logout"
 const buildServiceUnavailableHtml = async (outputFile: string) => {
   const applicationCss = await readFile("./dist/public/stylesheets/application.css");
 
-  await i18next.init();
-
+  await i18next.init({
+    lng: "en",
+    fallbackLng: "en",
+    returnEmptyString: true,
+  });
   setBaseTranslations(i18next);
   setFrontendUiTranslations(i18next);
 

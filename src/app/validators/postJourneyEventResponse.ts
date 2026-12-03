@@ -25,6 +25,12 @@ export interface ClientResponse {
   client: { redirectUrl: string };
 }
 
+export interface ErrorResponse {
+  errorCode: number;
+  errorMessage: string;
+  statusCode: number;
+}
+
 export type PostJourneyEventResponse =
   JourneyResponse | PageResponse<IpvPageName> | CriResponse | ClientResponse;
 
@@ -70,4 +76,10 @@ export const isValidClientResponse = (client: ClientResponse): boolean => {
   }
 
   return true;
+};
+
+export const isErrorResponse = (
+  res: ErrorResponse | PostJourneyEventResponse,
+): res is ErrorResponse => {
+  return (res as ErrorResponse)?.errorCode !== undefined;
 };

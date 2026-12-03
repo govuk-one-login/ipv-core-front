@@ -86,6 +86,23 @@ describe("processAction", () => {
     expect(res.status).to.have.been.calledOnceWith(500);
   });
 
+  it("should throw an error when receiving a backend error response without a status code", async function () {
+    // Arrange
+    const req = createRequest();
+    const res = createResponse();
+    coreBackServiceStub.postJourneyEvent.onFirstCall().returns({
+      data: {
+        errorCode: 1022,
+        errorMessage: "Failed to execute journey engine step",
+      },
+    });
+
+    // Act and Assert
+    await expect(
+      middleware.processAction(req, res, "/journey/next"),
+    ).to.be.rejectedWith(TechnicalError, "Unrecognised response type");
+  });
+
   it("should send an appTriage event to core-back and then handle identify-device page response", async function () {
     // Arrange
     const req = createRequest({

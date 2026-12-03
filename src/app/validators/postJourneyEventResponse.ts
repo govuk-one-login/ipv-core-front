@@ -81,5 +81,8 @@ export const isValidClientResponse = (client: ClientResponse): boolean => {
 export const isErrorResponse = (
   res: ErrorResponse | PostJourneyEventResponse,
 ): res is ErrorResponse => {
-  return (res as ErrorResponse)?.errorCode !== undefined;
+  return (
+    (res as ErrorResponse)?.errorCode !== undefined &&
+    Number.isInteger((res as ErrorResponse).statusCode)
+  );
 };

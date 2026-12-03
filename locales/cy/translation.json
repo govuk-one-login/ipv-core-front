@@ -18,10 +18,7 @@
       "suitableAppPhotoIds": [
         "trwydded yrru cerdyn-llun y DU",
         "pasbort y DU",
-        "pasbort nad yw o’r DU gyda sglodyn biometrig",
-        "trwydded breswylio biometrig y DU (BRP)",
-        "cerdyn preswylio biometrig y DU (BRC)",
-        "trwydded Gweithiwr Ffiniol y DU (FWP)"
+        "pasbort nad yw o’r DU gyda sglodyn biometrig"
       ]
     }
   },
@@ -70,8 +67,7 @@
       "paragraph2": "Gallwch ddefnyddio trwydded yrru cerdyn llun sydd wedi dod i ben gyda’r ap GOV.UK One Login os yw:",
       "list1": "wedi dod i ben yn ystod y 90 diwrnod diwethaf",
       "list2": "wedi’i gyhoeddi gan DVLA (gweler adran 4c ar eich trwydded)",
-      "paragraph3": "Gallwch ddefnyddio BRP, BRC neu FWP sydd wedi dod i ben hyd at 24 mis ar ôl ei ddyddiad dod i ben gyda’r ap GOV.UK One Login",
-      "paragraph4": "Mewn Swyddfa’r Post, gallwch ddefnyddio:",
+      "paragraph3": "Mewn Swyddfa’r Post, gallwch ddefnyddio:",
       "postOfficeDocumentList": [
         "trwydded yrru cerdyn-llun y DU",
         "trwydded yrru cerdyn-llun yr Undeb Ewropeaidd (UE)",
@@ -79,7 +75,7 @@
         "pasbort o’r tu allan i’r DU",
         "cerdyn adnabod cenedlaethol o’r UE, Norwy, Gwlad yr Iâ neu Liechtenstein"
       ],
-      "paragraph5": "Mewn Swyddfa’r Post, ni ddylai eich IDgyda  llun fod wedi dod i ben, oni bai bod gennych basbort y DU. Gallwch ddefnyddio pasbort y DU hyd at 18 mis ar ôl ei ddyddiad dod i ben."
+      "paragraph4": "Mewn Swyddfa’r Post, ni ddylai eich IDgyda  llun fod wedi dod i ben, oni bai bod gennych basbort y DU. Gallwch ddefnyddio pasbort y DU hyd at 18 mis ar ôl ei ddyddiad dod i ben."
     }
   },
   "pages": {
@@ -1019,13 +1015,6 @@
           "fe’i cyhoeddwyd gan y DVLA (gweler adran 4c ar eich trwydded)",
           "mae gennych ffôn clyfar"
         ],
-        "subHeading4": "Cerdyn neu drwydded preswylio biometrig y DU",
-        "paragraph8": "Gallwch ddefnyddio trwydded preswylio biometrig (BRP), cerdyn preswylio biometrig (BRC) neu drwydded Gweithiwr Ffiniol (FWP) os:",
-        "requirements": [
-          "yw hyd at 24 mis ar ôl ei ddyddiad dod i ben",
-          "oes gennych ffôn clyfar"
-        ],
-        "upcomingRemovalOfDocumentsInset": "O 7 Rhagfyr 2026, ni fyddwch bellach yn gallu defnyddio eich BRP, BRC neu FWP. Bydd angen i chi ddefnyddio pasbort neu drwydded yrru y DU yn lle hynny.",
         "subHeading5": "Oes gennych chi unrhyw un o’r mathau hyn o ID gyda llun yn barod i’w defnyddio?",
         "hint": " Rhaid iddi fod yn ddogfen go iawn. Ni allwch ddefnyddio copi digidol neu lungopi.",
         "formRadioButtons": {
@@ -1061,14 +1050,7 @@
           "daeth i ben ar neu ar ôl {{ expiryDate }}",
           "fe’i cyhoeddwyd gan y DVLA (gweler adran 4c ar eich trwydded)",
           "mae gennych ffôn clyfar"
-        ],
-        "subHeading4": "Cerdyn neu drwydded preswylio biometrig y DU",
-        "paragraph7": "Gallwch ddefnyddio trwydded preswylio biometrig (BRP), cerdyn preswylio biometrig (BRC) neu drwydded Gweithiwr Ffiniol (FWP) os:",
-        "cardOrPermitRequirements": [
-          "yw hyd at 24 mis ar ôl ei ddyddiad dod i ben",
-          "oes gennych ffôn clyfar"
-        ],
-        "upcomingRemovalOfDocumentsInset": "O 7 Rhagfyr 2026, ni fyddwch bellach yn gallu defnyddio eich BRP, BRC neu FWP. Bydd angen i chi ddefnyddio pasbort neu drwydded yrru y DU yn lle hynny."
+        ]
       }
     },
     "pyiPostOffice": {

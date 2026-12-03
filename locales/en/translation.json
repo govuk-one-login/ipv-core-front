@@ -18,10 +18,7 @@
       "suitableAppPhotoIds": [
         "UK photocard driving licence",
         "UK passport",
-        "non-UK passport with a biometric chip",
-        "UK biometric residence permit (BRP)",
-        "UK biometric residence card (BRC)",
-        "UK Frontier Worker permit (FWP)"
+        "non-UK passport with a biometric chip"
       ]
     }
   },
@@ -70,8 +67,7 @@
       "paragraph2": "You can use an expired photocard driving licence with the GOV.UK One Login app if it:",
       "list1": "expired in the last 90 days",
       "list2": "was issued by DVLA (see section 4c on your licence)",
-      "paragraph3": "You can use an expired BRP, BRC or FWP up to 24 months after its expiry date with the GOV.UK One Login app.",
-      "paragraph4": "At a Post Office, you can use a:",
+      "paragraph3": "At a Post Office, you can use a:",
       "postOfficeDocumentList": [
         "UK photocard driving licence",
         "European Union (EU) photocard driving licence",
@@ -79,7 +75,7 @@
         "non-UK passport",
         "national identity card from the EU, Norway, Iceland or Liechtenstein"
       ],
-      "paragraph5": "At a Post Office, your photo ID must not have expired, unless you have a UK passport. You can use a UK passport up to 18 months after its expiry date."
+      "paragraph4": "At a Post Office, your photo ID must not have expired, unless you have a UK passport. You can use a UK passport up to 18 months after its expiry date."
     }
   },
   "pages": {
@@ -951,13 +947,6 @@
           "it was issued by DVLA (see section 4c on your licence)",
           "you have a smartphone"
         ],
-        "subHeading4": "UK biometric residence card or permit",
-        "paragraph8": "You can use a biometric residence permit (BRP), biometric residence card (BRC) or a Frontier Worker permit (FWP) if:",
-        "requirements": [
-          "it’s up to 24 months after its expiry date",
-          "you have a smartphone"
-        ],
-        "upcomingRemovalOfDocumentsInset": "From 7 December 2026, you’ll no longer be able to use your BRP, BRC or FWP. You’ll have to use a passport or UK driving licence instead.",
         "subHeading5": "Do you have any of these types of photo ID ready to use?",
         "hint": "It must be a real document. You cannot use a photocopy or digital copy.",
         "formRadioButtons": {
@@ -993,14 +982,7 @@
           "it expired on or after {{ expiryDate }}",
           "it was issued by DVLA (see section 4c on your licence)",
           "you have a smartphone"
-        ],
-        "subHeading4": "UK biometric residence card or permit",
-        "paragraph7": "You can use a biometric residence permit (BRP), biometric residence card (BRC) or a Frontier Worker permit (FWP) if:",
-        "cardOrPermitRequirements": [
-          "it’s up to 24 months after its expiry date",
-          "you have a smartphone"
-        ],
-        "upcomingRemovalOfDocumentsInset": "From 7 December 2026, you’ll no longer be able to use your BRP, BRC or FWP. You’ll have to use a passport or UK driving licence instead."
+        ]
       }
     },
     "pageIpvIdentityPostofficeStart": {

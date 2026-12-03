@@ -62,21 +62,7 @@
         {% endfor %}
       </ul>
     </li>
-
-    <li>
-      <h2 class="govuk-heading-m">{{ 'pages.pageIpvIdentityDocumentStart.content.subHeading4' | translate }}</h2>
-      <p class="govuk-body">{{ 'pages.pageIpvIdentityDocumentStart.content.paragraph8' | translate }}</p>
-      <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-8">
-        {% for listItem in 'pages.pageIpvIdentityDocumentStart.content.requirements' | translate({ returnObjects: true }) %}
-          <li>{{ listItem }}</li>
-        {% endfor %}
-      </ul>
-    </li>
   </ul>
-
-    {{ govukInsetText({
-      text:  'pages.pageIpvIdentityDocumentStart.content.upcomingRemovalOfDocumentsInset' | translate
-    }) }}
 
   <form id="identityDocumentStartPageOptionsForm" action="/ipv/page/{{ pageId }}" method="POST">
     <input type="hidden" name="_csrf" value="{{ csrfToken }}">

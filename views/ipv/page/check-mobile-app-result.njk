@@ -33,7 +33,7 @@
     </div>
 
     <button
-        id="submit-button"
+        id="submitButton"
         type="submit"
         class="govuk-button govuk-!-margin-top-4"
         data-module="govuk-button"
@@ -47,7 +47,7 @@
 {% block scripts %}
     <script nonce='{{ cspNonce }}' defer type="module" src="/public/javascripts/frontend-ui.js"></script>
     <script nonce='{{ cspNonce }}' defer type="module">
-        const button = document.getElementById("submit-button");
+        const button = document.getElementById("submitButton");
         const pageHeading = document.getElementById("page-header");
         button.setAttribute("disabled", true);
 

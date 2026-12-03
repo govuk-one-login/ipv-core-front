@@ -7,6 +7,7 @@ import {
   specifyCreateResponse,
 } from "../../../test-utils/mock-express";
 import { HttpStatusCode } from "axios";
+import TechnicalError from "../../../errors/technical-error";
 
 describe("processAction", () => {
   // Mock handler parameters
@@ -40,16 +41,16 @@ describe("processAction", () => {
     // Arrange
     const req = createRequest();
     const res = createResponse();
-    coreBackServiceStub.postAction = sinon.fake.yields({
+    coreBackServiceStub.postJourneyEvent.onFirstCall().returns({
       data: {
         test: "unknown-response",
       },
     });
 
     // Act and Assert
-    expect(
+    await expect(
       middleware.processAction(req, res, "/journey/next"),
-    ).to.be.rejectedWith("Unexpected backend response");
+    ).to.be.rejectedWith(TechnicalError, "Unrecognised response type");
   });
 
   it("should send an appTriage event to core-back and then handle identify-device page response", async function () {

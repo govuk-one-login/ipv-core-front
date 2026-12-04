@@ -32,7 +32,11 @@ export interface ErrorResponse {
 }
 
 export type PostJourneyEventResponse =
-  JourneyResponse | PageResponse<IpvPageName> | CriResponse | ClientResponse;
+  | JourneyResponse
+  | PageResponse<IpvPageName>
+  | CriResponse
+  | ClientResponse
+  | ErrorResponse;
 
 export const isJourneyResponse = (
   res: PostJourneyEventResponse,
@@ -79,7 +83,7 @@ export const isValidClientResponse = (client: ClientResponse): boolean => {
 };
 
 export const isErrorResponse = (
-  res: ErrorResponse | PostJourneyEventResponse,
+  res: PostJourneyEventResponse,
 ): res is ErrorResponse => {
   return (
     (res as ErrorResponse)?.errorCode !== undefined &&

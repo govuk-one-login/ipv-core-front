@@ -170,7 +170,6 @@ export const handleBackendResponse = async (
   if (isErrorResponse(data)) {
     req.session.currentPage = PAGES.PYI_TECHNICAL;
     res.err = HANDLED_ERROR;
-    res.status(data.statusCode);
     req.log?.warn({
       message: {
         description: "Received error response from core-back",
@@ -179,6 +178,7 @@ export const handleBackendResponse = async (
         statusCode: data.statusCode,
       },
     });
+    res.status(data.statusCode);
     return res.render(getIpvPageTemplatePath(PAGES.PYI_TECHNICAL), {
       pageContext: { isUnrecoverable: true },
     });

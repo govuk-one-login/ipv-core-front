@@ -2,24 +2,16 @@ import { createBdd } from "playwright-bdd";
 import fixtures from "../fixtures";
 import { configureAisIntervention } from "../clients/ais-management-client";
 
-const { Given, When } = createBdd(fixtures);
+const { Given } = createBdd(fixtures);
 
-Given(
-  "the AIS API will return an {string} result before the journey starts",
-  async ({ orchStubUtils }, intervention: string): Promise<void> => {
-    const userId = await orchStubUtils.prepareUserId();
-    await configureAisIntervention(userId, intervention);
-  },
-);
-
-/** Requires a started journey to provide the current user ID. */
+/** Requires a user ID to be set. */
 Given(
   "the AIS API will return an {string} result",
   async ({ scenarioContext }, intervention: string): Promise<void> => {
     const userId = scenarioContext.userId;
     if (!userId) {
       throw new Error(
-        "scenarioContext.userId is not set — start a journey before configuring AIS",
+        "scenarioContext.userId is not set — set the userId before configuring AIS",
       );
     }
     await configureAisIntervention(userId, intervention);

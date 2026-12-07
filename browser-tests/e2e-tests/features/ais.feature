@@ -34,8 +34,7 @@ Feature: Account Interventions IPV core E2E Tests
 
   @Build @QualityGateRegressionTest
   Scenario: AIS states - account suspension is returned to orchestration at journey start
-    Given the AIS API will return an 'AIS_ACCOUNT_SUSPENDED' result before the journey starts
-    When the user starts a new journey
+    Given the user starts a new journey with an immediate AIS API response of 'AIS_ACCOUNT_SUSPENDED'
     Then the orchestrator error page is shown with the error 'session_invalidated' and description 'Account intervention detected'
 
   @Build @PYIC-4048 @QualityGateRegressionTest

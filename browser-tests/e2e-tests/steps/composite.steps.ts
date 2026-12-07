@@ -10,6 +10,7 @@ import { selectResidenceLocation } from "./ipv-page-steps/live-in-uk.steps";
 import { selectPhotoIdAvailability } from "./ipv-page-steps/page-ipv-identity-document-start.steps";
 import { selectDevice } from "./ipv-page-steps/pyi-triage-select-device.steps";
 import { selectSmartphone } from "./ipv-page-steps/pyi-triage-select-smartphone.steps";
+import { configureAisIntervention } from "../clients/ais-management-client";
 
 const { Given, When } = createBdd(fixtures);
 
@@ -69,5 +70,23 @@ Given(
       "alice-parker-expired-fraud",
       "fraud",
     );
+  },
+);
+
+// This is needed because setting up an AIS response that will be used at the start of the journey requires a user Id
+// but needs to happen before the journey is actually started.
+Given(
+  "the user starts a new journey with an immediate AIS API response of {string}",
+  async ({ orchStubUtils, scenarioContext }, intervention: string) => {
+    await orchStubUtils.configureOrchStubPage();
+
+    const userId = scenarioContext.userId;
+    if (!userId) {
+      throw new Error("Missing userId");
+    }
+
+    await configureAisIntervention(userId, intervention);
+
+    await orchStubUtils.selectFullJourney();
   },
 );

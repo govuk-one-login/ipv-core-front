@@ -30,6 +30,12 @@ cd browser-tests/
 npm install
 ```
 
+The first time running the test you will also need to run
+
+```bash
+npx playwright install
+```
+
 To run all E2E tests, from anywhere within the `/browser-tests` directory:
 
 ```bash

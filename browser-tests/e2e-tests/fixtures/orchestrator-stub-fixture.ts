@@ -44,7 +44,7 @@ export const orchestratorStubUtils = (
   const selectFullJourney = async (): Promise<void> => {
     await page.locator(ENV_SELECTOR).selectOption(config.orchStubTargetEnv);
     await page.locator(FULL_JOURNEY_BUTTON).click();
-  }
+  };
 
   const startJourney = async (): Promise<void> => {
     await configureOrchStubPage();

@@ -30,15 +30,13 @@ Feature: Account Interventions IPV core E2E Tests
     When the user completes the app check successfully
     And the user submits 'kenneth-decerqueira-valid' 'address' details to the CRI
     And the user submits 'kenneth-decerqueira-valid' 'fraud' details to the CRI
-    Then the error response is sent to orchestration
-    And the error 'session_invalidated' with description 'Account intervention detected' is shown
+    Then the orchestrator error page is shown with the error 'session_invalidated' and description 'Account intervention detected'
 
   @Build @QualityGateRegressionTest
   Scenario: AIS states - account suspension is returned to orchestration at journey start
     Given the AIS API will return an 'AIS_ACCOUNT_SUSPENDED' result before the journey starts
     When the user starts a new journey
-    Then the error response is sent to orchestration
-    And the error 'session_invalidated' with description 'Account intervention detected' is shown
+    Then the orchestrator error page is shown with the error 'session_invalidated' and description 'Account intervention detected'
 
   @Build @PYIC-4048 @QualityGateRegressionTest
   Scenario: AIS states - reprove identity is requested for a completed web journey

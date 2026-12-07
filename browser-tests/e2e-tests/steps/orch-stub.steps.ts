@@ -43,6 +43,18 @@ When("the user starts a new journey", async ({ orchStubUtils }) => {
   await orchStubUtils.startJourney();
 });
 
+When(
+  "the same user starts a new journey",
+  async ({ orchStubUtils, scenarioContext }): Promise<void> => {
+    const userId = scenarioContext.userId;
+    if (!userId) {
+      throw new Error("scenarioContext.userId is not set");
+    }
+    // startJourney reuses the existing user ID from scenarioContext.
+    await orchStubUtils.startJourney();
+  },
+);
+
 // An alternative to the above new journey step where we need to wait for
 // an async VC which might require a few retries.
 When(

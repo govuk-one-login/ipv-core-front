@@ -55,6 +55,6 @@ Feature: Account Interventions IPV core E2E Tests
     And the user continues to the RP after successfully proving their identity
     Then the user should have a 'P2' identity
     Given the AIS API will return an 'AIS_FORCED_USER_IDENTITY_VERIFY' result
-    When the user starts a reprove identity journey
+    When the same user starts a new journey
     Then the user should see the 'reprove-identity-start' page
     When the user chooses to continue

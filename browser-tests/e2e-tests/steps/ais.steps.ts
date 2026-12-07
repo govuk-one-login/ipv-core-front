@@ -17,15 +17,3 @@ Given(
     await configureAisIntervention(userId, intervention);
   },
 );
-
-When(
-  "the user starts a reprove identity journey",
-  async ({ orchStubUtils, scenarioContext }): Promise<void> => {
-    const userId = scenarioContext.userId;
-    if (!userId) {
-      throw new Error("scenarioContext.userId is not set");
-    }
-    // startJourney reuses the existing user ID from scenarioContext.
-    await orchStubUtils.startJourney();
-  },
-);

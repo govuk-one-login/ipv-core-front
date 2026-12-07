@@ -35,6 +35,7 @@ import {
 import {
   isClientResponse,
   isCriResponse,
+  isErrorResponse,
   isJourneyResponse,
   isPageResponse,
   isValidClientResponse,
@@ -164,6 +165,23 @@ export const handleBackendResponse = async (
         getIpvPagePath(req.session.currentPage),
       );
     }
+  }
+
+  if (isErrorResponse(data)) {
+    req.session.currentPage = PAGES.PYI_TECHNICAL;
+    res.err = HANDLED_ERROR;
+    req.log?.warn({
+      message: {
+        description: "Received error response from core-back",
+        errorMessage: data.errorMessage,
+        errorCode: data.errorCode,
+        statusCode: data.statusCode,
+      },
+    });
+    res.status(data.statusCode);
+    return res.render(getIpvPageTemplatePath(PAGES.PYI_TECHNICAL), {
+      pageContext: { isUnrecoverable: true },
+    });
   }
 
   throw new TechnicalError(

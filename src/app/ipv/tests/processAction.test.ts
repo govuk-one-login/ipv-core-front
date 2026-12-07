@@ -7,6 +7,8 @@ import {
   specifyCreateResponse,
 } from "../../../test-utils/mock-express";
 import { HttpStatusCode } from "axios";
+import TechnicalError from "../../../errors/technical-error";
+import { HANDLED_ERROR } from "../../../lib/logger";
 
 describe("processAction", () => {
   // Mock handler parameters
@@ -40,16 +42,65 @@ describe("processAction", () => {
     // Arrange
     const req = createRequest();
     const res = createResponse();
-    coreBackServiceStub.postAction = sinon.fake.yields({
+    coreBackServiceStub.postJourneyEvent.onFirstCall().returns({
       data: {
         test: "unknown-response",
       },
     });
 
     // Act and Assert
-    expect(
+    await expect(
       middleware.processAction(req, res, "/journey/next"),
-    ).to.be.rejectedWith("Unexpected backend response");
+    ).to.be.rejectedWith(TechnicalError, "Unrecognised response type");
+  });
+
+  it("should handle an expected backend error response", async function () {
+    // Arrange
+    const req = createRequest();
+    const res = createResponse();
+    coreBackServiceStub.postJourneyEvent.onFirstCall().returns({
+      data: {
+        errorCode: 1022,
+        errorMessage: "Failed to execute journey engine step",
+        statusCode: 500,
+      },
+    });
+
+    // Act
+    await middleware.processAction(req, res, "next");
+
+    // Assert
+    expect(res.render).to.have.been.calledWith("ipv/page/pyi-technical.njk", {
+      pageContext: { isUnrecoverable: true },
+    });
+    expect(req.session.currentPage).to.equal("pyi-technical");
+    expect(req.log.warn).to.have.been.calledOnceWith({
+      message: {
+        description: "Received error response from core-back",
+        errorMessage: "Failed to execute journey engine step",
+        errorCode: 1022,
+        statusCode: 500,
+      },
+    });
+    expect(res.err).to.equal(HANDLED_ERROR);
+    expect(res.status).to.have.been.calledOnceWith(500);
+  });
+
+  it("should throw an error when receiving a backend error response without a status code", async function () {
+    // Arrange
+    const req = createRequest();
+    const res = createResponse();
+    coreBackServiceStub.postJourneyEvent.onFirstCall().returns({
+      data: {
+        errorCode: 1022,
+        errorMessage: "Failed to execute journey engine step",
+      },
+    });
+
+    // Act and Assert
+    await expect(
+      middleware.processAction(req, res, "/journey/next"),
+    ).to.be.rejectedWith(TechnicalError, "Unrecognised response type");
   });
 
   it("should send an appTriage event to core-back and then handle identify-device page response", async function () {

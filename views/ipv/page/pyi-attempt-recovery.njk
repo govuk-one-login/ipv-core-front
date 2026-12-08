@@ -17,7 +17,8 @@
     <input type="hidden" name="journey" value="attempt-recovery">
     {{ govukButton({
       id: "submitButton",
-      text: 'general.buttons.next' | translate
+      text: 'general.buttons.next' | translate,
+      preventDoubleClick: true
     }) }}
   </form>
 

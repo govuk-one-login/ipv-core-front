@@ -30,15 +30,12 @@ Feature: Account Interventions IPV core E2E Tests
     When the user completes the app check successfully
     And the user submits 'kenneth-decerqueira-valid' 'address' details to the CRI
     And the user submits 'kenneth-decerqueira-valid' 'fraud' details to the CRI
-    Then the error response is sent to orchestration
-    And the error 'session_invalidated' with description 'Account intervention detected' is shown
+    Then the orchestrator error page is shown with the error 'session_invalidated' and description 'Account intervention detected'
 
   @Build @QualityGateRegressionTest
   Scenario: AIS states - account suspension is returned to orchestration at journey start
-    Given the AIS API will return an 'AIS_ACCOUNT_SUSPENDED' result before the journey starts
-    When the user starts a new journey
-    Then the error response is sent to orchestration
-    And the error 'session_invalidated' with description 'Account intervention detected' is shown
+    Given the user starts a new journey with an immediate AIS API response of 'AIS_ACCOUNT_SUSPENDED'
+    Then the orchestrator error page is shown with the error 'session_invalidated' and description 'Account intervention detected'
 
   @Build @PYIC-4048 @QualityGateRegressionTest
   Scenario: AIS states - reprove identity is requested for a completed web journey
@@ -58,6 +55,6 @@ Feature: Account Interventions IPV core E2E Tests
     And the user continues to the RP after successfully proving their identity
     Then the user should have a 'P2' identity
     Given the AIS API will return an 'AIS_FORCED_USER_IDENTITY_VERIFY' result
-    When the user starts a reprove identity journey
+    When the same user starts a new journey
     Then the user should see the 'reprove-identity-start' page
     When the user chooses to continue

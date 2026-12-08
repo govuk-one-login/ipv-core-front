@@ -43,6 +43,18 @@ When("the user starts a new journey", async ({ orchStubUtils }) => {
   await orchStubUtils.startJourney();
 });
 
+When(
+  "the same user starts a new journey",
+  async ({ orchStubUtils, scenarioContext }): Promise<void> => {
+    const userId = scenarioContext.userId;
+    if (!userId) {
+      throw new Error("scenarioContext.userId is not set");
+    }
+    // startJourney reuses the existing user ID from scenarioContext.
+    await orchStubUtils.startJourney();
+  },
+);
+
 // An alternative to the above new journey step where we need to wait for
 // an async VC which might require a few retries.
 When(
@@ -66,17 +78,11 @@ Then(
 );
 
 Then(
-  "the error response is sent to orchestration",
-  async ({ page }): Promise<void> => {
+  "the orchestrator error page is shown with the error {string} and description {string}",
+  async ({ page }, error: string, errorDescription: string): Promise<void> => {
     await expect(page.locator("h3").first()).toContainText(
       "Something went wrong:",
     );
-  },
-);
-
-Then(
-  "the error {string} with description {string} is shown",
-  async ({ page }, error: string, errorDescription: string): Promise<void> => {
     await expect(page.locator("#error-code")).toContainText(error);
     await expect(page.locator("#error-description")).toContainText(
       errorDescription,

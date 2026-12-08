@@ -3,7 +3,8 @@ import { expect, Page } from "@playwright/test";
 import { ScenarioContext } from "./index";
 
 export interface OrchestratorStubUtils {
-  prepareUserId: () => Promise<string>;
+  configureOrchStubPage: () => Promise<void>;
+  selectFullJourney: () => Promise<void>;
   startJourney: () => Promise<void>;
   expectVot: (expectedVot: string) => Promise<void>;
 }
@@ -21,7 +22,7 @@ export const orchestratorStubUtils = (
   const generateJourneyId = (): string =>
     `${testName.replaceAll(" ", "_")}-${Math.random().toString(36).slice(2, 7)}`;
 
-  const prepareUserId = async (): Promise<string> => {
+  const configureOrchStubPage = async (): Promise<void> => {
     await page.goto(config.orchestratorStubUrl);
 
     let userId = scenarioContext.userId;
@@ -32,18 +33,22 @@ export const orchestratorStubUtils = (
       scenarioContext.userId = userId;
     }
     expect(userId).toBeTruthy();
-    return userId;
+
+    const journeyId = generateJourneyId();
+    await page.locator(JOURNEY_ID_INPUT).fill(journeyId);
+
+    console.info(`--- Set journey ID: ${journeyId} ---`);
+    console.info(`--- Set user ID: ${userId} ---`);
+  };
+
+  const selectFullJourney = async (): Promise<void> => {
+    await page.locator(ENV_SELECTOR).selectOption(config.orchStubTargetEnv);
+    await page.locator(FULL_JOURNEY_BUTTON).click();
   };
 
   const startJourney = async (): Promise<void> => {
-    const userId = await prepareUserId();
-    const journeyId = generateJourneyId();
-    await page.locator(JOURNEY_ID_INPUT).fill(journeyId);
-    console.info(`--- Starting journey with journey ID: ${journeyId} ---`);
-    console.info(`--- User ID: ${userId} ---`);
-
-    await page.locator(ENV_SELECTOR).selectOption(config.orchStubTargetEnv);
-    await page.locator(FULL_JOURNEY_BUTTON).click();
+    await configureOrchStubPage();
+    await selectFullJourney();
   };
 
   const expectVot = async (expectedVot: string): Promise<void> => {
@@ -61,7 +66,8 @@ export const orchestratorStubUtils = (
   };
 
   return {
-    prepareUserId,
+    configureOrchStubPage,
+    selectFullJourney,
     startJourney,
     expectVot,
   };

@@ -15,6 +15,17 @@ import {
 
 const { When } = createBdd(fixtures);
 
+const PASSPORT_NUMBER_FIELD = "#passportNumber";
+const SURNAME_FIELD = "#surname";
+const FIRST_NAME_FIELD = "#firstName";
+const DOB_DAY_FIELD = "#dateOfBirth-day";
+const DOB_MONTH_FIELD = "#dateOfBirth-month";
+const DOB_YEAR_FIELD = "#dateOfBirth-year";
+const EXPIRY_DAY_FIELD = "#expiryDate-day";
+const EXPIRY_MONTH_FIELD = "#expiryDate-month";
+const EXPIRY_YEAR_FIELD = "#expiryDate-year";
+const CONTINUE_BUTTON = 'button[name="submitButton"]';
+
 /** Populate a field matching Selenium's populateField: click, clear, fill, Tab */
 const populateField = async (
   page: Page,
@@ -31,20 +42,20 @@ export const submitPassportDetails = async (
   user: StagingTestUser,
 ): Promise<void> => {
   // Wait for the passport number field to be visible — indicates CRI page loaded
-  await page.locator("#passportNumber").waitFor({ state: "visible" });
+  await page.locator(PASSPORT_NUMBER_FIELD).waitFor({ state: "visible" });
 
-  await populateField(page, "#passportNumber", user.passportNumber);
-  await populateField(page, "#surname", user.surname);
-  await populateField(page, "#firstName", user.firstName);
-  await populateField(page, "#dateOfBirth-day", user.dobDay);
-  await populateField(page, "#dateOfBirth-month", user.dobMonth);
-  await populateField(page, "#dateOfBirth-year", user.dobYear);
-  await populateField(page, "#expiryDate-day", user.expDay);
-  await populateField(page, "#expiryDate-month", user.expMonth);
-  await populateField(page, "#expiryDate-year", user.expYear);
+  await populateField(page, PASSPORT_NUMBER_FIELD, user.passportNumber);
+  await populateField(page, SURNAME_FIELD, user.surname);
+  await populateField(page, FIRST_NAME_FIELD, user.firstName);
+  await populateField(page, DOB_DAY_FIELD, user.dobDay);
+  await populateField(page, DOB_MONTH_FIELD, user.dobMonth);
+  await populateField(page, DOB_YEAR_FIELD, user.dobYear);
+  await populateField(page, EXPIRY_DAY_FIELD, user.expDay);
+  await populateField(page, EXPIRY_MONTH_FIELD, user.expMonth);
+  await populateField(page, EXPIRY_YEAR_FIELD, user.expYear);
 
   // Selenium: BrowserUtils.waitForNewPageToLoadAfterClick(CONTINUE_BUTTON)
-  await page.locator('button[name="submitButton"]').click();
+  await page.locator(CONTINUE_BUTTON).click();
 };
 
 When(

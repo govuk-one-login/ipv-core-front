@@ -11,10 +11,12 @@ import fixtures from "../../fixtures";
 
 const { When } = createBdd(fixtures);
 
+const CONTINUE_BUTTON = "#continue";
+
 When(
   "the user completes the fraud CRI check",
   async ({ page }): Promise<void> => {
     // Selenium: CheckingYourDetailsPage overrides clickContinue to use #continue
-    await page.locator("#continue").click();
+    await page.locator(CONTINUE_BUTTON).click();
   },
 );

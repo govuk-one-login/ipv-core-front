@@ -18,7 +18,17 @@ import { loadStagingTestUser } from "../../data/staging-test-users";
 
 const { When } = createBdd(fixtures);
 
+const QUESTION_FIELDSET = ".govuk-fieldset";
+const CONTINUE_BUTTON = "#continue";
 const FIELDSET_SUFFIX = "-fieldset";
+
+/** Build a label selector scoped to answers for a specific question ID */
+const answerLabelsSelector = (questionId: string): string =>
+  `label[for*="${questionId}"]`;
+
+/** Build a selector for the "None of the above" fallback label */
+const noneOfAboveSelector = (questionId: string): string =>
+  `label#${questionId}-NONEOFTHEABOVEDOESNOTAPPLY-label`;
 
 /**
  * Answer a single KBV question on the Experian KBV CRI page.
@@ -36,7 +46,7 @@ const answerKbvQuestion = async (
   kbvAnswers: Record<string, string>,
 ): Promise<void> => {
   // Wait for the question fieldset to appear
-  const fieldset = page.locator(".govuk-fieldset").first();
+  const fieldset = page.locator(QUESTION_FIELDSET).first();
   await fieldset.waitFor({ state: "visible", timeout: 10000 });
 
   // Extract question ID from the fieldset's id attribute (e.g. "Q00002-fieldset" → "Q00002")
@@ -52,9 +62,7 @@ const answerKbvQuestion = async (
     .filter(Boolean);
 
   // Get all answer labels for this question
-  const labels = page.locator(
-    `label[for*="${questionId}"]`,
-  );
+  const labels = page.locator(answerLabelsSelector(questionId));
   const labelCount = await labels.count();
 
   if (labelCount === 0) {
@@ -76,9 +84,7 @@ const answerKbvQuestion = async (
 
     if (!answered) {
       // Fall back to "None of the above" if present — mirrors Selenium logic
-      const noneOfAbove = page.locator(
-        `label#${questionId}-NONEOFTHEABOVEDOESNOTAPPLY-label`,
-      );
+      const noneOfAbove = page.locator(noneOfAboveSelector(questionId));
       if ((await noneOfAbove.count()) > 0) {
         await noneOfAbove.click();
       } else {
@@ -108,7 +114,7 @@ const answerKbvQuestion = async (
   }
 
   // Selenium: KbvQuestionPage.clickContinue() uses #continue
-  await page.locator("#continue").click();
+  await page.locator(CONTINUE_BUTTON).click();
 };
 
 When(

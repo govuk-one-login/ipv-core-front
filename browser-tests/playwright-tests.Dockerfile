@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/playwright:v1.65.2-noble AS playwright
+FROM mcr.microsoft.com/playwright:v1.66.0-noble AS playwright
 
 ADD "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" "awscliv2.zip"
 

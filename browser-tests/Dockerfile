@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/playwright:v1.65.2-jammy AS playwright
+FROM mcr.microsoft.com/playwright:v1.66.0-jammy AS playwright
 
 WORKDIR /browser-tests
 

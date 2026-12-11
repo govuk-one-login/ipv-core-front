@@ -33,3 +33,10 @@ Then(
     await expect(continueButton).toBeEnabled({ timeout: timeout * 1000 });
   },
 );
+
+Then(
+  "the user should see a page with heading {string}",
+  async ({ page }, headingText: string) => {
+    await expect(page.locator("h1").first()).toHaveText(headingText);
+  },
+);

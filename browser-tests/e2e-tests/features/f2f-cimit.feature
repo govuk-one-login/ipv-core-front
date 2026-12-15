@@ -12,18 +12,18 @@ Feature: CIMIT F2F Journeys for Same and Separate Sessions
     And the user does not have an appropriate device for the app
     And the user needs another way to prove their identity from the app
     And the user has a passport for the web journey
-    When the user 'KennethDecerqueiraf2f' adds their passport details on the passport CRI page
-    And the user 'KennethDecerqueiraf2f' adds their address details on the address CRI
+    When the user 'kenneth-decerqueira-f2f' adds their passport details on the passport CRI page
+    And the user 'kenneth-decerqueira-f2f' adds their address details on the address CRI
     And the user completes the fraud CRI check
     And the user does not get PIP
     And the user moves on to answer security questions with Experian KBV
-    And the user 'KennethDecerqueiraf2f' 'Unsuccessfully' undergoes the KBV CRI check for 'medium' confidence
+    And the user 'kenneth-decerqueira-f2f' 'Unsuccessfully' undergoes the KBV CRI check for 'medium' confidence
 
   @Staging @QualityGateRegressionTest
   Scenario: CIMIT V03 same session mitigation - redirect to F2F and pending page
     Then the user should see the 'photo-id-web-find-another-way' page with heading 'Sorry, we cannot confirm your identity this way'
     When the user chooses to prove their identity at the Post Office and continues
-    And the user 'KennethDecerqueiraf2f' submits their details on the F2F CRI
+    And the user 'kenneth-decerqueira-f2f' submits their details on the F2F CRI
     Then the user should see the 'page-face-to-face-handoff' page with heading 'Finish proving your identity at a Post Office'
     When the same user starts a new journey
     Then the user should see the 'page-ipv-pending' page with heading 'You have not finished proving your identity'
@@ -39,10 +39,10 @@ Feature: CIMIT F2F Journeys for Same and Separate Sessions
     And the user needs another way to prove their identity from the app
     Then the user should see the 'photo-id-web-find-another-way' page with heading 'Prove your identity at a Post Office'
     When the user re-attempts identity proving via the post office
-    And the user 'KennethDecerqueiraf2f' adds their name and date of birth on the CIC CRI
-    And the user 'KennethDecerqueiraf2f' adds their address details on the address CRI
+    And the user 'kenneth-decerqueira-f2f' adds their name and date of birth on the CIC CRI
+    And the user 'kenneth-decerqueira-f2f' adds their address details on the address CRI
     And the user completes the fraud CRI check
-    And the user 'KennethDecerqueiraf2f' submits their details on the F2F CRI
+    And the user 'kenneth-decerqueira-f2f' submits their details on the F2F CRI
     Then the user should see the 'page-face-to-face-handoff' page with heading 'Finish proving your identity at a Post Office'
     When the same user starts a new journey
     Then the user should see the 'page-ipv-pending' page with heading 'You have not finished proving your identity'

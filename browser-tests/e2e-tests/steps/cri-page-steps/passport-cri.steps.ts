@@ -24,7 +24,7 @@ const DOB_YEAR_FIELD = "#dateOfBirth-year";
 const EXPIRY_DAY_FIELD = "#expiryDate-day";
 const EXPIRY_MONTH_FIELD = "#expiryDate-month";
 const EXPIRY_YEAR_FIELD = "#expiryDate-year";
-const CONTINUE_BUTTON = 'button[name="submitButton"]';
+const CONTINUE_BUTTON = 'button[id="continue"]';
 
 /** Populate a field matching Selenium's populateField: click, clear, fill, Tab */
 const populateField = async (

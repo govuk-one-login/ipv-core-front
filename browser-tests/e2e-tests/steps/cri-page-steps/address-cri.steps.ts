@@ -25,7 +25,7 @@ const FIND_ADDRESS_BUTTON = "#continue";
 const ADDRESS_DROPDOWN = "#addressResults";
 const CHOOSE_ADDRESS_BUTTON = "#continue";
 const YEAR_MOVED_IN_FIELD = "#addressYearFrom";
-const CONTINUE_BUTTON = "#submitButton";
+const CONTINUE_BUTTON = "#continue";
 const CONFIRM_BUTTON = 'button[data-id="next"]';
 
 export const submitAddressDetails = async (
@@ -52,11 +52,7 @@ export const submitAddressDetails = async (
   await page.locator(YEAR_MOVED_IN_FIELD).press("Tab");
 
   // Click the first continue/submit — Selenium calls clickContinue() which uses ByAll(submitButton, govuk-button)
-  await page
-    .locator(CONTINUE_BUTTON)
-    .or(page.locator('button[type="submit"]'))
-    .first()
-    .click();
+  await page.locator(CONTINUE_BUTTON).click();
 
   // Click the confirm button — Selenium: button[data-id='next']
   await page.locator(CONFIRM_BUTTON).click();
@@ -64,11 +60,7 @@ export const submitAddressDetails = async (
 
 When(
   "the user {string} {string} adds their address details on the address CRI",
-  async (
-    { page },
-    userName: string,
-    successType: string,
-  ): Promise<void> => {
+  async ({ page }, userName: string, successType: string): Promise<void> => {
     const user = loadStagingTestUser(userName);
     const successfully = successType === "Successfully";
     await submitAddressDetails(page, user, successfully);

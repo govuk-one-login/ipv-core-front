@@ -30,12 +30,12 @@ Feature: CIMIT F2F Journeys for Same and Separate Sessions
 
   @Staging @QualityGateRegressionTest
   Scenario: CIMIT V03 separate session mitigation - redirect to F2F and pending page
-    When the user 'KennethDecerqueira' adds their passport details on the passport CRI page
-    And the user 'KennethDecerqueira' 'Successfully' adds their address details on the address CRI
+    When the user 'KennethDecerqueiraf2f' adds their passport details on the passport CRI page
+    And the user 'KennethDecerqueiraf2f' 'Successfully' adds their address details on the address CRI
     And the user completes the fraud CRI check
     And the user does not get PIP
     And the user moves on to answer security questions with Experian KBV
-    And the user 'KennethDecerqueira' 'Unsuccessfully' undergoes the KBV CRI check for 'medium' confidence
+    And the user 'KennethDecerqueiraf2f' 'Unsuccessfully' undergoes the KBV CRI check for 'medium' confidence
     # Separate session: start a new journey with the same user
     When the same user starts a new journey
     Then the user should see a page with heading 'Tell us if you have one of the following types of photo ID'

@@ -81,6 +81,7 @@ e2e-tests/
 │   └── orchestrator-stub-fixture.ts # orchStubUtils: startJourney, expectVot
 ├── steps/                          # Step definitions
 │   ├── ipv-page-steps/             # One file per IPV Core page (e.g. live-in-uk.steps.ts)
+│   ├── cri-page-steps/             # Page interactions on REAL staging CRI pages (not stubs), one file per CRI (e.g. f2f-cri.steps.ts, passport-cri.steps.ts). Export a function taking (page, user: StagingTestUser) for reuse by cri.steps.ts
 │   ├── orch-stub.steps.ts          # Orchestrator stub interactions
 │   ├── generic.steps.ts            # Reusable generic assertions/interactions
 │   ├── composite.steps.ts          # Multi-step composite journeys
@@ -93,7 +94,9 @@ e2e-tests/
 └── data/                           # Test data configs and custom credentials
     ├── cri-stub-data.ts            # CriStubDataConfig records keyed by persona + CRI
     ├── cri-stub-data-builders.ts   # Builder helpers (nameParts, drivingPermit)
-    └── custom-credentials/         # Custom credential subject definitions
+    ├── custom-credentials/         # Custom credential subject definitions
+    ├── staging-test-users.ts       # loadStagingTestUser(name) loader and StagingTestUser type for real staging CRI pages
+    └── staging-test-users/         # JSON user data files (e.g. kenneth-decerqueira-f2f.json), copied from ipv-core-tests/src/test/resources/data/
 ```
 
 ### Fixture System
@@ -175,7 +178,7 @@ await performPageAction(
 );
 ```
 
-The `page` field must be a valid `PageName` from `src/test-utils/pages-and-contexts.ts`.
+The `page` field must be a valid `DevTemplatePages` value (the type used by `PageAction` in `helpers/page-action-helper.ts`, defined in `src/test-utils/pages-and-contexts.ts`).
 
 `performPageAction` always calls `pageUtils.expectPage(page)` first, then performs the action.
 
@@ -471,7 +474,7 @@ Prefer reuse over creation.
 ## PRE-SUBMISSION CHECKLIST
 
 1. No page classes or POM patterns — all code uses functional fixtures and `performPageAction`
-2. Every IPV page step uses `performPageAction` with a valid `PageName`
+2. Every IPV page step uses `performPageAction` with a valid `DevTemplatePages` value
 3. `createBdd(fixtures)` at the top of every step file
 4. Existing steps reused where possible (check all step files first)
 5. Feature file uses correct Gherkin syntax with appropriate tags

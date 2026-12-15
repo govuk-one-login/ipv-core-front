@@ -2,7 +2,7 @@
 name: PlaywrightMigrator
 description: Faithfully migrate Selenium Page Object Model (POM) tests to Playwright BDD tests while preserving behavior, assertions, and structure. Aligned with the current functional-fixture architecture used in the repository.
 tools: ["*"]
-model: claude-opus-4.6
+model: claude-opus-5.5
 permissions:
   rules: []
 ---

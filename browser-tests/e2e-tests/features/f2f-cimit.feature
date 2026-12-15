@@ -16,7 +16,7 @@ Feature: CIMIT F2F Journeys for Same and Separate Sessions
   @Staging @QualityGateRegressionTest
   Scenario: CIMIT V03 same session mitigation - redirect to F2F and pending page
     When the user 'KennethDecerqueiraf2f' adds their passport details on the passport CRI page
-    And the user 'KennethDecerqueiraf2f' 'Successfully' adds their address details on the address CRI
+    And the user 'KennethDecerqueiraf2f' adds their address details on the address CRI
     And the user completes the fraud CRI check
     And the user does not get PIP
     And the user moves on to answer security questions with Experian KBV
@@ -31,7 +31,7 @@ Feature: CIMIT F2F Journeys for Same and Separate Sessions
   @Staging @QualityGateRegressionTest
   Scenario: CIMIT V03 separate session mitigation - redirect to F2F and pending page
     When the user 'KennethDecerqueiraf2f' adds their passport details on the passport CRI page
-    And the user 'KennethDecerqueiraf2f' 'Successfully' adds their address details on the address CRI
+    And the user 'KennethDecerqueiraf2f' adds their address details on the address CRI
     And the user completes the fraud CRI check
     And the user does not get PIP
     And the user moves on to answer security questions with Experian KBV
@@ -46,7 +46,7 @@ Feature: CIMIT F2F Journeys for Same and Separate Sessions
     Then the user should see a page with heading 'Prove your identity at a Post Office'
     When the user re-attempts identity proving via the post office
     And the user 'KennethDecerqueiraf2f' adds their name and date of birth on the CIC CRI
-    And the user 'KennethDecerqueiraf2f' 'Successfully' adds their address details on the address CRI
+    And the user 'KennethDecerqueiraf2f' adds their address details on the address CRI
     And the user completes the fraud CRI check
     And the user 'KennethDecerqueiraf2f' submits their details on the F2F CRI
     Then the user should see the face to face handoff page

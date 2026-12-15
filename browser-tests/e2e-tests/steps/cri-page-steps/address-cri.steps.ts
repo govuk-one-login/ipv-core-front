@@ -31,23 +31,18 @@ const CONFIRM_BUTTON = 'button[data-id="next"]';
 export const submitAddressDetails = async (
   page: Page,
   user: StagingTestUser,
-  successfully: boolean,
 ): Promise<void> => {
   // Step 1: Find your address — enter postcode and search
-  // Selenium: FindYourAddressPage — waitForElementVisible(ADDRESS_HDR), populateField(POSTCODE_FIELD), click FIND_ADDRESS_BUTTON
   await page.locator(HEADER).waitFor({ state: "visible" });
   await page.locator(POSTCODE_FIELD).fill(user.postcode);
   await page.locator(POSTCODE_FIELD).press("Tab");
   await page.locator(FIND_ADDRESS_BUTTON).click();
 
   // Step 2: Choose your address — select from dropdown
-  // Selenium: ChooseYourAddressPage.selectUserAddress — select by value from #addressResults
-  const addressValue = successfully ? user.address : user.incorrectAddress;
-  await page.locator(ADDRESS_DROPDOWN).selectOption(addressValue);
+  await page.locator(ADDRESS_DROPDOWN).selectOption(user.address);
   await page.locator(CHOOSE_ADDRESS_BUTTON).click();
 
   // Step 3: Check and confirm your address — enter year moved in and confirm
-  // Selenium: CheckAndConfirmYourAddressPage — populateField(#addressYearFrom), clickContinue, click confirm button
   await page.locator(YEAR_MOVED_IN_FIELD).fill(user.yearMovedIn);
   await page.locator(YEAR_MOVED_IN_FIELD).press("Tab");
 
@@ -59,10 +54,9 @@ export const submitAddressDetails = async (
 };
 
 When(
-  "the user {string} {string} adds their address details on the address CRI",
-  async ({ page }, userName: string, successType: string): Promise<void> => {
+  "the user {string} adds their address details on the address CRI",
+  async ({ page }, userName: string): Promise<void> => {
     const user = loadStagingTestUser(userName);
-    const successfully = successType === "Successfully";
-    await submitAddressDetails(page, user, successfully);
+    await submitAddressDetails(page, user);
   },
 );

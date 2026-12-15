@@ -38,12 +38,12 @@ Feature: CIMIT F2F Journeys for Same and Separate Sessions
     And the user 'KennethDecerqueiraf2f' 'Unsuccessfully' undergoes the KBV CRI check for 'medium' confidence
     # Separate session: start a new journey with the same user
     When the same user starts a new journey
-    Then the user should see a page with heading 'Tell us if you have one of the following types of photo ID'
+    Then the user should see the 'page-ipv-identity-document-start' page with heading 'Tell us if you have one of the following types of photo ID'
     When the user has valid photo ID for the app
     And the user is on a computer or tablet
     And the user does not have an appropriate device for the app
     And the user needs another way to prove their identity from the app
-    Then the user should see a page with heading 'Prove your identity at a Post Office'
+    Then the user should see the 'photo-id-web-find-another-way' page with heading 'Prove your identity at a Post Office'
     When the user re-attempts identity proving via the post office
     And the user 'KennethDecerqueiraf2f' adds their name and date of birth on the CIC CRI
     And the user 'KennethDecerqueiraf2f' adds their address details on the address CRI

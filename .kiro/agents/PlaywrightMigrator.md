@@ -426,6 +426,29 @@ Before writing new step definitions:
 
 Only create new step definitions when no existing step covers the required interaction.
 
+### Page assertions: use the generic steps, never create per-page assertion steps
+
+Selenium page objects often have methods like `validateXxxPage()` that check a page's URL and/or heading. These MUST NOT be migrated to a new per-page step such as `the user should see the face to face handoff page`. They are already covered by the generic steps in `steps/generic.steps.ts`:
+
+- `the user should see the {string} page` — asserts the URL via `pageUtils.expectPage`
+- `the user should see the {string} page with heading {string}` — asserts the URL and that the first `h1` has the given text
+
+Map `validateXxxPage()` to the second step in the feature file:
+
+```gherkin
+# WRONG — new bespoke step that only wraps expectPage + a heading check
+Then the user should see the face to face handoff page
+
+# CORRECT — reuse the generic step
+Then the user should see the 'page-face-to-face-handoff' page with heading 'Finish proving your identity at a Post Office'
+```
+
+Rules:
+- Do NOT create a new `Then` step (in `ipv-page-steps/` or anywhere else) whose body is just `expectPage(...)` plus an assertion that a heading/text is visible.
+- Put the Selenium expected heading text in the feature file as the `{string}` heading argument. Do not hard-code it in a step file.
+- If the Selenium assertion checks something the generic step cannot express (e.g. text outside the `h1`, such as `#header`, or a non-heading element), first check whether the page's heading is actually in the `h1`. If it is, use the generic step. If not, STOP and ask whether to extend the generic step (e.g. add a new parameterised generic step) rather than adding a page-specific one.
+- A page-specific step is only justified when the assertion is genuinely page-specific logic (multiple elements, computed values, polling) that cannot be parameterised by page name and text.
+
 ## SEARCH BEFORE CREATING
 
 Before creating a new fixture utility, helper, page step,
@@ -463,6 +486,7 @@ Prefer reuse over creation.
 14. New page step files go in `steps/ipv-page-steps/` with one file per page — the file name must match the core-front page name used in `performPageAction` or `expectPage`
 15. Every step that interacts with or asserts a specific IPV page lives in that page's step file — never in a file named after a different page
 16. After CRI stub submissions, verify no intermediate IPV pages (e.g. `page-dcmaw-success`) are skipped — Selenium steps often auto-click through these but Playwright `submitDetailsToCriStub` does not
+17. No new `Then` step exists that only wraps `expectPage` plus a heading/text check — Selenium `validateXxxPage()` methods are migrated to `the user should see the {string} page with heading {string}` in the feature file
 
 ## PROHIBITIONS
 
@@ -476,5 +500,6 @@ Prefer reuse over creation.
 - Do not replace known locators with `getByRole` or other invented selectors
 - Do not create step definitions that duplicate existing ones
 - Do not put page-specific steps in `generic.steps.ts`
+- Do not create per-page "should see the X page" assertion steps that the generic `... page with heading {string}` step already covers
 
 **Final rule: If unsure, STOP and ask. Accuracy is always preferred over speed.**

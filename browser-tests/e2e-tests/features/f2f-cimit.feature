@@ -21,12 +21,12 @@ Feature: CIMIT F2F Journeys for Same and Separate Sessions
     And the user does not get PIP
     And the user moves on to answer security questions with Experian KBV
     And the user 'KennethDecerqueiraf2f' 'Unsuccessfully' undergoes the KBV CRI check for 'medium' confidence
-    Then the KBV failure page for same session mitigation should be displayed
+    Then the user should see the 'photo-id-web-find-another-way' page with heading 'Sorry, we cannot confirm your identity this way'
     When the user chooses to prove their identity at the Post Office and continues
     And the user 'KennethDecerqueiraf2f' submits their details on the F2F CRI
-    Then the user should see the face to face handoff page
+    Then the user should see the 'page-face-to-face-handoff' page with heading 'Finish proving your identity at a Post Office'
     When the same user starts a new journey
-    Then the pending face to face page should be displayed
+    Then the user should see the 'page-ipv-pending' page with heading 'You have not finished proving your identity'
 
   @Staging @QualityGateRegressionTest
   Scenario: CIMIT V03 separate session mitigation - redirect to F2F and pending page
@@ -49,6 +49,6 @@ Feature: CIMIT F2F Journeys for Same and Separate Sessions
     And the user 'KennethDecerqueiraf2f' adds their address details on the address CRI
     And the user completes the fraud CRI check
     And the user 'KennethDecerqueiraf2f' submits their details on the F2F CRI
-    Then the user should see the face to face handoff page
+    Then the user should see the 'page-face-to-face-handoff' page with heading 'Finish proving your identity at a Post Office'
     When the same user starts a new journey
-    Then the pending face to face page should be displayed
+    Then the user should see the 'page-ipv-pending' page with heading 'You have not finished proving your identity'

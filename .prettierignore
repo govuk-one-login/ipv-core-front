@@ -2,7 +2,3 @@
 coverage
 src/views*
 assets/javascript/application.js
-browser-tests/e2e-tests/test-results
-browser-tests/test-results
-browser-tests/.features-gen
-playwright-report

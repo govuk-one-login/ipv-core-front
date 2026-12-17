@@ -4,6 +4,16 @@ const prettierConfig = require("eslint-config-prettier");
 const {node, es6, es2020, mocha, browser} =  require('globals');
 
 module.exports = tsEslint.config(
+  {
+    // Global ignores: must be in an object containing only `ignores`
+    ignores: [
+      'wallaby.conf.js',
+      'dist',
+      '**/test-results/**',
+      '**/.features-gen/**',
+      '**/playwright-report/**',
+    ],
+  },
   eslint.configs.recommended,
   prettierConfig,
   {
@@ -19,8 +29,6 @@ module.exports = tsEslint.config(
         expect: true,
       }
     },
-
-    ignores: ['wallaby.conf.js', 'dist'],
 
     rules: {
       "no-console": 2,

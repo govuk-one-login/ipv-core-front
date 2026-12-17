@@ -14,14 +14,6 @@ Then(
   },
 );
 
-Then(
-  "the user should see the {string} page with heading {string}",
-  async ({ page, pageUtils }, expectedPage, expectedHeading) => {
-    await pageUtils.expectPage(expectedPage);
-    await expect(page.locator("h1").first()).toHaveText(expectedHeading);
-  },
-);
-
 When("the user chooses to continue", async ({ pageUtils }) => {
   await pageUtils.getContinueButton().click();
 });

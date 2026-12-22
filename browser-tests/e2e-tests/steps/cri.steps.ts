@@ -2,6 +2,7 @@ import { createBdd } from "playwright-bdd";
 import fixtures from "../fixtures";
 import {
   enqueueVc,
+  enqueueVcExpiredDl,
   enqueueVcWithScenario,
 } from "../clients/dcmaw-async-client";
 import config from "../config";
@@ -59,6 +60,30 @@ When(
   },
 );
 
+// Enqueues a VC with expired DL parameters (nbf 181 days ago, expiry 182 days ago)
+// Maps to Selenium's produceDcmawAsyncVcExpiredDL in StrategicAppSteps
+When(
+  "the DCMAW CRI produces a {string} {string} {string} VC for expired DL",
+  async (
+    { scenarioContext },
+    testUser: string,
+    documentType: string,
+    evidenceType: string,
+  ) => {
+    const userId = scenarioContext.userId;
+    if (!userId) {
+      throw new Error("Missing userId");
+    }
+    scenarioContext.oauthState = await enqueueVcExpiredDl(
+      userId,
+      testUser,
+      documentType,
+      evidenceType,
+    );
+  },
+);
+
+
 When(
   "the user submits {string} {string} details and continues from the {string} journey",
   async (
@@ -98,5 +123,31 @@ When(
 
     const callbackUrl = `${config.coreFrontUrl}/app/callback?state=${oauthState}`;
     await page.goto(callbackUrl);
+  },
+);
+
+/**
+ * DAD journey step that enqueues a VC with the driving permit expiry date and
+ * nbf both set to > 6 months ago, triggering the reprove identity flow.
+ * The oauthState is stored on scenarioContext for the subsequent DAD callback.
+ */
+When(
+  "the DCMAW CRI produces a {string} {string} {string} VC for expired DL",
+  async (
+    { scenarioContext },
+    testUser: string,
+    documentType: string,
+    evidenceType: string,
+  ) => {
+    const userId = scenarioContext.userId;
+    if (!userId) {
+      throw new Error("Missing userId");
+    }
+    scenarioContext.oauthState = await enqueueVcExpiredDl(
+      userId,
+      testUser,
+      documentType,
+      evidenceType,
+    );
   },
 );

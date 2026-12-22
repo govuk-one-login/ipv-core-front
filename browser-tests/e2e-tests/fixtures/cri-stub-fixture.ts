@@ -115,6 +115,12 @@ export const criStubUtils = (page: Page, utils: PageUtils): CriStubUtils => {
     }
 
     await utils.getContinueButton().click();
+
+    // Some CRI stubs show an extra confirmation/consent page after submitting
+    // test data (e.g. the DVLA DL Auth Check). Click continue a second time.
+    if (testDataConfig.requiresExtraContinue) {
+      await utils.getContinueButton().click();
+    }
   };
 
   return {

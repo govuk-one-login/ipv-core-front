@@ -82,6 +82,38 @@ export const enqueueVc = async (
   return postToEnqueueVc(payload);
 };
 
+/**
+ * Enqueues a VC for a DAD driving-licence journey where the licence is expired.
+ * Sets nbf to 181 days ago and driving_permit_expiry_date to 182 days ago,
+ * matching the Selenium `produceDcmawAsyncVcExpiredDL` behaviour.
+ */
+export const enqueueVcExpiredDl = async (
+  userId: string,
+  testUser: string,
+  documentType: string,
+  evidenceType: string,
+): Promise<string> => {
+  const nowSeconds = Math.floor(Date.now() / 1000);
+  const nbf = nowSeconds - 181 * 24 * 60 * 60;
+
+  const expiredDate = new Date();
+  expiredDate.setDate(expiredDate.getDate() - 182);
+  const drivingPermitExpiryDate = expiredDate.toISOString().split("T")[0];
+
+  const payload = {
+    user_id: userId,
+    test_user: testUser,
+    document_type: documentType,
+    evidence_type: evidenceType,
+    queue_name: config.asyncQueueName,
+    nbf,
+    driving_permit_expiry_date: drivingPermitExpiryDate,
+  };
+
+  return postToEnqueueVc(payload);
+};
+
+
 const postToEnqueueVc = async (payload: object): Promise<string> => {
   console.info("Enqueueing DCMAW Async VC...");
 

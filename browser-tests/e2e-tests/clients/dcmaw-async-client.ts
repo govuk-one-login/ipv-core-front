@@ -113,7 +113,6 @@ export const enqueueVcExpiredDl = async (
   return postToEnqueueVc(payload);
 };
 
-
 const postToEnqueueVc = async (payload: object): Promise<string> => {
   console.info("Enqueueing DCMAW Async VC...");
 

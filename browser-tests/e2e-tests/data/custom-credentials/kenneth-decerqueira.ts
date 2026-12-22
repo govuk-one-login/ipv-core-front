@@ -34,25 +34,27 @@ const kennethDecerqueiraDvlaPermit = (
     ...overrides,
   });
 
-export const kennethDecerqueiraDrivingLicence = (): IdentityCheckSubjectClass => ({
-  name: [kennethDecerquieraName],
-  birthDate: [kennethDecerqueiraBirthDate],
-  drivingPermit: [kennethDecerqueiraDvlaPermit()],
-});
+export const kennethDecerqueiraDrivingLicence =
+  (): IdentityCheckSubjectClass => ({
+    name: [kennethDecerquieraName],
+    birthDate: [kennethDecerqueiraBirthDate],
+    drivingPermit: [kennethDecerqueiraDvlaPermit()],
+  });
 
 /**
  * Returns a DL credential subject whose driving permit expired 182 days ago.
  * This replicates the Selenium `produceDcmawAsyncVcExpiredDL` behaviour, which
  * set `driving_permit_expiry_date` to `now - 182 days`.
  */
-export const kennethDecerqueiraDrivingLicenceExpired = (): IdentityCheckSubjectClass => {
-  const expiredDate = new Date();
-  expiredDate.setDate(expiredDate.getDate() - 182);
-  const expiryDate = expiredDate.toISOString().split("T")[0];
+export const kennethDecerqueiraDrivingLicenceExpired =
+  (): IdentityCheckSubjectClass => {
+    const expiredDate = new Date();
+    expiredDate.setDate(expiredDate.getDate() - 182);
+    const expiryDate = expiredDate.toISOString().split("T")[0];
 
-  return {
-    name: [kennethDecerquieraName],
-    birthDate: [kennethDecerqueiraBirthDate],
-    drivingPermit: [kennethDecerqueiraDvlaPermit({ expiryDate })],
+    return {
+      name: [kennethDecerquieraName],
+      birthDate: [kennethDecerqueiraBirthDate],
+      drivingPermit: [kennethDecerqueiraDvlaPermit({ expiryDate })],
+    };
   };
-};

@@ -83,7 +83,6 @@ When(
   },
 );
 
-
 When(
   "the user submits {string} {string} details and continues from the {string} journey",
   async (

@@ -61,8 +61,13 @@ When(
 );
 
 When(
-  "the user submits {string} {string} details to the app for expired DL",
-  async ({ scenarioContext }, testUser: string, evidenceType: string) => {
+  "the user submits {string} {string} details to the app for expired DL of {int} days",
+  async (
+    { scenarioContext },
+    testUser: string,
+    evidenceType: string,
+    daysExpired: number,
+  ) => {
     const userId = scenarioContext.userId;
     if (!userId) {
       throw new Error("Missing userId");
@@ -70,8 +75,8 @@ When(
     scenarioContext.oauthState = await enqueueVcExpiredDl(
       userId,
       testUser,
-      "drivingPermit",
       evidenceType,
+      daysExpired,
     );
   },
 );

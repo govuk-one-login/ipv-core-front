@@ -1,60 +1,51 @@
 import { drivingPermit, nameParts } from "../cri-stub-data-builders";
 import {
-  BirthDateClass,
   DrivingPermitDetailsClass,
   IdentityCheckSubjectClass,
-  PassportDetailsClass,
 } from "@govuk-one-login/data-vocab/credentials";
+import { toIsoDateString } from "../../helpers/date-helpers";
+import data from "./kenneth-decerqueira.json";
 
-const kennethDecerquieraName = nameParts(["Kenneth"], "Decerqueira");
+const kennethDecerquieraName = nameParts([data.firstName], data.lastName);
 
-const kennethDecerqueiraBirthDate: BirthDateClass = { value: "1965-07-08" };
-
-const kennethDecerquieraUkPassport: PassportDetailsClass = {
-  documentNumber: "321654987",
-  expiryDate: "2030-01-01",
-  icaoIssuerCode: "GBR",
-};
-
-export const kennethDecerquieraPassport = (): IdentityCheckSubjectClass => ({
-  name: [kennethDecerquieraName],
-  birthDate: [kennethDecerqueiraBirthDate],
-  passport: [kennethDecerquieraUkPassport],
-});
-
-// Driving licence credential for Kenneth Decerqueira (DVLA).
-// personalNumber and issuedBy match the values used by the DVLA CRI stub
-// entry "Kenneth Decerqueira (Valid) DVLA Licence".
 const kennethDecerqueiraDvlaPermit = (
   overrides?: Partial<DrivingPermitDetailsClass>,
 ): DrivingPermitDetailsClass =>
-  drivingPermit("DECER607085K99AE", "DVLA", {
-    issueNumber: "17",
-    fullAddress: "8 HADLEY ROAD BATH BA2 5AA",
-    ...overrides,
-  });
+  drivingPermit(
+    data.drivingLicence.personalNumber,
+    data.drivingLicence.issuedBy,
+    {
+      issueNumber: data.drivingLicence.issueNumber,
+      fullAddress: data.drivingLicence.fullAddress,
+      ...overrides,
+    },
+  );
 
+export const kennethDecerquieraPassport = (): IdentityCheckSubjectClass => ({
+  name: [kennethDecerquieraName],
+  birthDate: [{ value: data.dateOfBirth }],
+  passport: [data.passport],
+});
+
+// personalNumber and issuedBy match the values used by the DVLA CRI stub
+// entry "Kenneth Decerqueira (Valid) DVLA Licence".
 export const kennethDecerqueiraDrivingLicence =
   (): IdentityCheckSubjectClass => ({
     name: [kennethDecerquieraName],
-    birthDate: [kennethDecerqueiraBirthDate],
+    birthDate: [{ value: data.dateOfBirth }],
     drivingPermit: [kennethDecerqueiraDvlaPermit()],
   });
 
-/**
- * Returns a DL credential subject whose driving permit expired 182 days ago.
- * This replicates the Selenium `produceDcmawAsyncVcExpiredDL` behaviour, which
- * set `driving_permit_expiry_date` to `now - 182 days`.
- */
-export const kennethDecerqueiraDrivingLicenceExpired =
-  (): IdentityCheckSubjectClass => {
-    const expiredDate = new Date();
-    expiredDate.setDate(expiredDate.getDate() - 182);
-    const expiryDate = expiredDate.toLocaleDateString("en-CA");
+export const kennethDecerqueiraDrivingLicenceExpired = (
+  daysExpired: number,
+): IdentityCheckSubjectClass => {
+  const expiredDate = new Date();
+  expiredDate.setDate(expiredDate.getDate() - daysExpired);
+  const expiryDate = toIsoDateString(expiredDate);
 
-    return {
-      name: [kennethDecerquieraName],
-      birthDate: [kennethDecerqueiraBirthDate],
-      drivingPermit: [kennethDecerqueiraDvlaPermit({ expiryDate })],
-    };
+  return {
+    name: [kennethDecerquieraName],
+    birthDate: [{ value: data.dateOfBirth }],
+    drivingPermit: [kennethDecerqueiraDvlaPermit({ expiryDate })],
   };
+};

@@ -8,6 +8,7 @@ import {
   kennethDecerqueiraDrivingLicenceExpired,
   kennethDecerquieraPassport,
 } from "./custom-credentials/kenneth-decerqueira";
+import kennethDecerqueiraData from "./custom-credentials/kenneth-decerqueira.json";
 
 export interface EvidenceScores {
   strength?: number;
@@ -97,7 +98,9 @@ export const criStubData: Record<string, Record<string, CriStubDataConfig>> = {
   // and expiryDate are both set to > 6 months ago to trigger the reprove flow).
   "kenneth-decerqueira-driving-licence-expired": {
     "dcmaw-async": {
-      customCredentialSubject: kennethDecerqueiraDrivingLicenceExpired(),
+      customCredentialSubject: kennethDecerqueiraDrivingLicenceExpired(
+        kennethDecerqueiraData.drivingLicenceExpiredDays,
+      ),
       evidenceScores: {
         strength: 3,
         validity: 2,

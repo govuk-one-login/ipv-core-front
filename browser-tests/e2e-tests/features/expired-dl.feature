@@ -28,7 +28,7 @@ Feature: Expired DL
     And the user has valid photo ID for the app
     And the user is on a computer or tablet
     And the user has an iphone
-    When the user submits 'kennethD' 'success' details to the app for expired DL
+    When the user submits 'kennethD' 'success' details to the app for expired DL of 182 days
     And the user returns from the app to core-front
     Then the continue button should be enabled within 15 seconds
     When the user chooses to continue

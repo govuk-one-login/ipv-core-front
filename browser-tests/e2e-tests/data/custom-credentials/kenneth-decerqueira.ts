@@ -50,7 +50,7 @@ export const kennethDecerqueiraDrivingLicenceExpired =
   (): IdentityCheckSubjectClass => {
     const expiredDate = new Date();
     expiredDate.setDate(expiredDate.getDate() - 182);
-    const expiryDate = expiredDate.toISOString().split("T")[0];
+    const expiryDate = expiredDate.toLocaleDateString("en-CA");
 
     return {
       name: [kennethDecerquieraName],

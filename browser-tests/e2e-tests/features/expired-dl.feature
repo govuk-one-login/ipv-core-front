@@ -12,9 +12,8 @@ Feature: Expired DL
     When the user returns from the app to core-front
     Then the continue button should be enabled within 15 seconds
     When the user chooses to continue
-    Then the continue button should be enabled within 15 seconds
-    When the user chooses to continue
     And the user submits 'kenneth-decerqueira-driving-licence' 'driving-licence' details to the CRI
+    When the user chooses to continue
     And the user submits 'kenneth-decerqueira-driving-licence' 'address' details to the CRI
     And the user submits 'kenneth-decerqueira-driving-licence' 'fraud' details to the CRI
     And the user continues to the RP after successfully proving their identity
@@ -29,13 +28,12 @@ Feature: Expired DL
     And the user has valid photo ID for the app
     And the user is on a computer or tablet
     And the user has an iphone
-    When the DCMAW CRI produces a 'kennethD' 'drivingPermit' 'success' VC for expired DL
+    When the user submits 'kennethD' 'success' details to the app for expired DL
     And the user returns from the app to core-front
     Then the continue button should be enabled within 15 seconds
     When the user chooses to continue
-    Then the continue button should be enabled within 15 seconds
-    When the user chooses to continue
     And the user submits 'kenneth-decerqueira-driving-licence-expired' 'driving-licence' details to the CRI
+    When the user chooses to continue
     And the user submits 'kenneth-decerqueira-driving-licence-expired' 'address' details to the CRI
     And the user submits 'kenneth-decerqueira-driving-licence-expired' 'fraud' details to the CRI
     And the user continues to the RP after successfully proving their identity

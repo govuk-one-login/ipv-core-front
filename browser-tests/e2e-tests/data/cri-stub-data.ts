@@ -23,8 +23,6 @@ export interface CriStubDataConfig {
   evidenceScores?: EvidenceScores;
   overrideVcNbf?: boolean;
   sendVcToAsyncQueue?: boolean;
-  /** Set true for CRIs that show an extra confirmation/consent page after submitting test data. */
-  requiresExtraContinue?: boolean;
 }
 
 export const criStubData: Record<string, Record<string, CriStubDataConfig>> = {
@@ -86,7 +84,6 @@ export const criStubData: Record<string, Record<string, CriStubDataConfig>> = {
     "driving-licence": {
       cannedStubData: "Kenneth Decerqueira (Valid) DVLA Licence",
       evidenceScores: { strength: 3, validity: 2, activityHistory: 1 },
-      requiresExtraContinue: true,
     },
     address: {
       cannedStubData: "Kenneth Decerqueira (Valid Experian) Address",
@@ -111,7 +108,6 @@ export const criStubData: Record<string, Record<string, CriStubDataConfig>> = {
     "driving-licence": {
       cannedStubData: "Kenneth Decerqueira (Valid) DVLA Licence",
       evidenceScores: { strength: 3, validity: 2, activityHistory: 1 },
-      requiresExtraContinue: true,
     },
     address: {
       cannedStubData: "Kenneth Decerqueira (Valid Experian) Address",

@@ -82,11 +82,6 @@ export const enqueueVc = async (
   return postToEnqueueVc(payload);
 };
 
-/**
- * Enqueues a VC for a DAD driving-licence journey where the licence is expired.
- * Sets nbf to 181 days ago and driving_permit_expiry_date to 182 days ago,
- * matching the Selenium `produceDcmawAsyncVcExpiredDL` behaviour.
- */
 export const enqueueVcExpiredDl = async (
   userId: string,
   testUser: string,
@@ -98,7 +93,7 @@ export const enqueueVcExpiredDl = async (
 
   const expiredDate = new Date();
   expiredDate.setDate(expiredDate.getDate() - 182);
-  const drivingPermitExpiryDate = expiredDate.toISOString().split("T")[0];
+  const drivingPermitExpiryDate = expiredDate.toLocaleDateString("en-CA");
 
   const payload = {
     user_id: userId,

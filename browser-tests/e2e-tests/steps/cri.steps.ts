@@ -2,6 +2,7 @@ import { createBdd } from "playwright-bdd";
 import fixtures from "../fixtures";
 import {
   enqueueVc,
+  enqueueVcExpiredDl,
   enqueueVcWithScenario,
 } from "../clients/dcmaw-async-client";
 import config from "../config";
@@ -55,6 +56,27 @@ When(
       testUser,
       documentType,
       evidenceType,
+    );
+  },
+);
+
+When(
+  "the user submits {string} {string} details to the app for expired DL of {int} days",
+  async (
+    { scenarioContext },
+    testUser: string,
+    evidenceType: string,
+    daysExpired: number,
+  ) => {
+    const userId = scenarioContext.userId;
+    if (!userId) {
+      throw new Error("Missing userId");
+    }
+    scenarioContext.oauthState = await enqueueVcExpiredDl(
+      userId,
+      testUser,
+      evidenceType,
+      daysExpired,
     );
   },
 );

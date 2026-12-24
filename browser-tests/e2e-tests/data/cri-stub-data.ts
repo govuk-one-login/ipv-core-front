@@ -5,10 +5,8 @@ import {
 } from "./custom-credentials/alice-parker";
 import {
   kennethDecerqueiraDrivingLicence,
-  kennethDecerqueiraDrivingLicenceExpired,
   kennethDecerquieraPassport,
 } from "./custom-credentials/kenneth-decerqueira";
-import kennethDecerqueiraData from "./custom-credentials/kenneth-decerqueira.json";
 
 export interface EvidenceScores {
   strength?: number;
@@ -94,33 +92,6 @@ export const criStubData: Record<string, Record<string, CriStubDataConfig>> = {
       evidenceScores: { fraud: 2, activityHistory: 1 },
     },
   },
-  // Kenneth Decerqueira — DAD journey where the driving licence is expired (nbf
-  // and expiryDate are both set to > 6 months ago to trigger the reprove flow).
-  "kenneth-decerqueira-driving-licence-expired": {
-    "dcmaw-async": {
-      customCredentialSubject: kennethDecerqueiraDrivingLicenceExpired(
-        kennethDecerqueiraData.drivingLicenceExpiredDays,
-      ),
-      evidenceScores: {
-        strength: 3,
-        validity: 2,
-        activityHistory: 1,
-        verification: 3,
-      },
-    },
-    "driving-licence": {
-      cannedStubData: "Kenneth Decerqueira (Valid) DVLA Licence",
-      evidenceScores: { strength: 3, validity: 2, activityHistory: 1 },
-    },
-    address: {
-      cannedStubData: "Kenneth Decerqueira (Valid Experian) Address",
-    },
-    fraud: {
-      cannedStubData: "Kenneth Decerqueira (Valid Experian) Fraud",
-      evidenceScores: { fraud: 2, activityHistory: 1 },
-    },
-  },
-
   "kenneth-decerqueira-valid": {
     "dcmaw-async": {
       customCredentialSubject: kennethDecerquieraPassport(),

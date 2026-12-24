@@ -2,7 +2,6 @@ import { createBdd } from "playwright-bdd";
 import fixtures from "../fixtures";
 import {
   enqueueVc,
-  enqueueVcExpiredDl,
   enqueueVcWithScenario,
 } from "../clients/dcmaw-async-client";
 import config from "../config";
@@ -40,12 +39,13 @@ When(
  * DCMAW Async VC steps
  */
 When(
-  "the user submits {string} {string} {string} details to the app",
+  /^the user submits '([\w-]+)' '([\w-]+)' '([\w-]+)' details to the app( with the document expired (\d+) days ago)?$/,
   async (
     { scenarioContext },
     testUser: string,
     documentType: string,
     evidenceType: string,
+    documentExpiredDays?: string,
   ) => {
     const userId = scenarioContext.userId;
     if (!userId) {
@@ -56,27 +56,7 @@ When(
       testUser,
       documentType,
       evidenceType,
-    );
-  },
-);
-
-When(
-  "the user submits {string} {string} details to the app for expired DL of {int} days",
-  async (
-    { scenarioContext },
-    testUser: string,
-    evidenceType: string,
-    daysExpired: number,
-  ) => {
-    const userId = scenarioContext.userId;
-    if (!userId) {
-      throw new Error("Missing userId");
-    }
-    scenarioContext.oauthState = await enqueueVcExpiredDl(
-      userId,
-      testUser,
-      evidenceType,
-      daysExpired,
+      documentExpiredDays ? Number(documentExpiredDays) : undefined,
     );
   },
 );

@@ -4,6 +4,10 @@ import {
   CheckMethodType,
   IdentityCheckClass,
 } from "@govuk-one-login/data-vocab/credentials";
+import {
+  getUnixTimestampOffsetByDays,
+  getIsoDateOffsetByDays,
+} from "../helpers/date-helpers";
 
 const createDcmawEvidenceBlock = (
   scores: EvidenceScores,
@@ -65,11 +69,29 @@ export const enqueueVcWithScenario = async (
   return postToEnqueueVc(payload);
 };
 
+// can be extended for more document types in the future
+const getExpiredDocumentOverrides = (
+  documentType: string,
+  documentExpiredDays: number,
+): { driving_permit_expiry_date: string; nbf: number } => {
+  if (documentType !== "drivingPermit") {
+    throw new Error(
+      `Unsupported document type '${documentType}' when attempting to override document expiry date`,
+    );
+  }
+
+  return {
+    driving_permit_expiry_date: getIsoDateOffsetByDays(-documentExpiredDays),
+    nbf: getUnixTimestampOffsetByDays(-(documentExpiredDays - 1)),
+  };
+};
+
 export const enqueueVc = async (
   userId: string,
   testUser: string,
   documentType: string,
   evidenceType: string,
+  documentExpiredDays?: number,
 ): Promise<string> => {
   const payload = {
     user_id: userId,
@@ -77,6 +99,8 @@ export const enqueueVc = async (
     document_type: documentType,
     evidence_type: evidenceType,
     queue_name: config.asyncQueueName,
+    ...(documentExpiredDays !== undefined &&
+      getExpiredDocumentOverrides(documentType, documentExpiredDays)),
   };
 
   return postToEnqueueVc(payload);

@@ -39,12 +39,13 @@ When(
  * DCMAW Async VC steps
  */
 When(
-  "the user submits {string} {string} {string} details to the app",
+  /^the user submits '([\w-]+)' '([\w-]+)' '([\w-]+)' details to the app( with the document expired (\d+) days ago)?$/,
   async (
     { scenarioContext },
     testUser: string,
     documentType: string,
     evidenceType: string,
+    documentExpiredDays?: string,
   ) => {
     const userId = scenarioContext.userId;
     if (!userId) {
@@ -55,6 +56,7 @@ When(
       testUser,
       documentType,
       evidenceType,
+      documentExpiredDays ? Number(documentExpiredDays) : undefined,
     );
   },
 );

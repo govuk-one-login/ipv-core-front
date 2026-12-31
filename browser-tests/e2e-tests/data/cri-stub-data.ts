@@ -3,7 +3,10 @@ import {
   aliceParkerDvla,
   alisonParkerDvla,
 } from "./custom-credentials/alice-parker";
-import { kennethDecerquieraPassport } from "./custom-credentials/kenneth-decerqueira";
+import {
+  kennethDecerqueiraDrivingLicence,
+  kennethDecerquieraPassport,
+} from "./custom-credentials/kenneth-decerqueira";
 
 export interface EvidenceScores {
   strength?: number;
@@ -63,6 +66,29 @@ export const criStubData: Record<string, Record<string, CriStubDataConfig>> = {
     },
     fraud: {
       cannedStubData: "Alice Parker (Changed First Name) Fraud",
+      evidenceScores: { fraud: 2, activityHistory: 1 },
+    },
+  },
+  // Kenneth Decerqueira — DAD journey with a valid driving licence
+  "kenneth-decerqueira-driving-licence": {
+    "dcmaw-async": {
+      customCredentialSubject: kennethDecerqueiraDrivingLicence(),
+      evidenceScores: {
+        strength: 3,
+        validity: 2,
+        activityHistory: 1,
+        verification: 3,
+      },
+    },
+    "driving-licence": {
+      cannedStubData: "Kenneth Decerqueira (Valid) DVLA Licence",
+      evidenceScores: { strength: 3, validity: 2, activityHistory: 1 },
+    },
+    address: {
+      cannedStubData: "Kenneth Decerqueira (Valid Experian) Address",
+    },
+    fraud: {
+      cannedStubData: "Kenneth Decerqueira (Valid Experian) Fraud",
       evidenceScores: { fraud: 2, activityHistory: 1 },
     },
   },

@@ -1,6 +1,7 @@
-import { nameParts } from "../cri-stub-data-builders";
+import { drivingPermit, nameParts } from "../cri-stub-data-builders";
 import {
   BirthDateClass,
+  DrivingPermitDetailsClass,
   IdentityCheckSubjectClass,
   PassportDetailsClass,
 } from "@govuk-one-login/data-vocab/credentials";
@@ -15,8 +16,23 @@ const kennethDecerquieraUkPassport: PassportDetailsClass = {
   icaoIssuerCode: "GBR",
 };
 
+// personalNumber and issuedBy match the values used by the DVLA CRI stub
+// entry "Kenneth Decerqueira (Valid) DVLA Licence".
+const kennethDecerqueiraDvlaPermit = (): DrivingPermitDetailsClass =>
+  drivingPermit("DECER607085K99AE", "DVLA", {
+    issueNumber: "17",
+    fullAddress: "8 HADLEY ROAD BATH BA2 5AA",
+  });
+
 export const kennethDecerquieraPassport = (): IdentityCheckSubjectClass => ({
   name: [kennethDecerquieraName],
   birthDate: [kennethDecerqueiraBirthDate],
   passport: [kennethDecerquieraUkPassport],
 });
+
+export const kennethDecerqueiraDrivingLicence =
+  (): IdentityCheckSubjectClass => ({
+    name: [kennethDecerquieraName],
+    birthDate: [kennethDecerqueiraBirthDate],
+    drivingPermit: [kennethDecerqueiraDvlaPermit()],
+  });
